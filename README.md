@@ -1,6 +1,8 @@
 # Dahar Harvester
 
-[Arabic documentation](README.ar.md)
+[Arabic documentation](README.ar.md) | [Project website](https://6dahar.com/) | [Download v0.3.4 (ZIP)](https://github.com/mohammadhashimalhalabi67-commits/dahar-harvester/archive/refs/tags/v0.3.4.zip)
+
+[![Windows tests](https://github.com/mohammadhashimalhalabi67-commits/dahar-harvester/actions/workflows/tests.yml/badge.svg)](https://github.com/mohammadhashimalhalabi67-commits/dahar-harvester/actions/workflows/tests.yml)
 
 A local Python application for responsible website archiving and structured content extraction. Version 0.3.4 is the first public-source edition, licensed under MIT.
 
@@ -11,8 +13,16 @@ A local Python application for responsible website archiving and structured cont
 - Offline re-extraction, JSON, CSV, XLSX, TXT, ZIP and optional HTTP WARC.
 - Local Arabic browser interface.
 
+## Screenshots
+
+The actual Arabic interface, captured with empty demonstration settings (no private archives or live crawling).
+
+![Dahar Harvester dashboard](docs/screenshots/dashboard.png)
+
+![Website archiving and export controls](docs/screenshots/website-archiving.png)
+
 ## Windows quick start
-Install Python 3.12, run setup.bat, then start.bat. The application binds to localhost on port 8766. The public edition uses separate default archive and export folders. Choose a new local archive folder before starting a job. Audio/video files can be archived; duration metadata is currently limited to supported WAV audio. Do not expose the local API to the internet.
+Download the source ZIP above and extract it to a new folder. Install Python 3.12, run setup.bat, then start.bat. The application binds to localhost on port 8766. The public edition uses separate default archive and export folders. Choose a new local archive folder before starting a job. Audio/video files can be archived; duration metadata is currently limited to supported WAV audio. Do not expose the local API to the internet.
 
 ## License
 
