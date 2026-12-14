@@ -10,4 +10,4 @@
 - Windows PowerShell setup and installer syntax checks passed.
 - Source-only allowlist; no downloaded archive contents, private runtime state, credentials or production configuration.
 
-These checks do not constitute a complete security audit or legal review. Source provenance and proposed MIT license require copyright-holder approval before public distribution. GitHub Actions has been configured but has not yet run remotely.
+These checks do not constitute a complete security audit or legal review. The project owner confirmed ownership of the project source and approved publication under MIT. The checks do not independently establish the provenance of every line. GitHub Actions has been configured but has not yet run remotely.

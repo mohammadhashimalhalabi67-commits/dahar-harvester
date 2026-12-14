@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.4 - public source candidate
+## 0.3.4 - public source edition
 
 - Separated from the private Dahar installation and its archives.
 - Standalone Windows setup and loopback port 8766.
@@ -10,4 +10,4 @@
 - Updated five dependency pins after OSV review.
 - Made archive-folder write checks use unique temporary files rather than a fixed filename.
 
-The original private installation is unchanged. This is not yet a published release.
+The original private installation is unchanged. The project owner has authorized the MIT license. Publication on GitHub is a separate step.
