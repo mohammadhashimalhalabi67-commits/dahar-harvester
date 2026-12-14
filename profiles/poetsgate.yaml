@@ -1,0 +1,6 @@
+profile_version: 2
+name: poetsgate
+domains: [poetsgate.com, www.poetsgate.com]
+hook: harvester.adapter_poetsgate
+browser: true
+exclusions: ['admin_cp', 'login', 'register']

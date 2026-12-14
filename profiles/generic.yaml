@@ -1,0 +1,5 @@
+profile_version: 2
+name: generic
+links: 'a[href]'
+domains: []
+exclusions: ['logout', 'login', 'admin', 'cart', 'checkout']
