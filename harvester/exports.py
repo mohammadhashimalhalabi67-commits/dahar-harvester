@@ -34,7 +34,7 @@ def package(store,person_id=None):
             'fetched_at':page['fetched_at'] if page else None,'sha256':page['sha256'] if page else None,
             'source_status':page.get('source_status') if page else None,'change_status':page.get('change_status') if page else None,
             'assets':related})
-    return {'schema_version':1,'software':'Dahar Harvester 0.3.4','created_at':now(),
+    return {'schema_version':1,'software':'Dahar Harvester 0.3.5','created_at':now(),
         'poet':json.loads(person['metadata']) if person else None,'records':records,
         'poems':[r for r in records if r['type']=='poem'],
         'pages':store.rows('SELECT * FROM pages ORDER BY id') if not person else []}

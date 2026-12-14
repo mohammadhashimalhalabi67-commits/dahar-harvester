@@ -106,7 +106,7 @@ async def local_guard(request:Request,call_next):
     except ValueError as exc:return JSONResponse({'detail':str(exc)},400)
 
 @app.get('/api/health')
-def health():return {'application':'Dahar Harvester','version':'0.3.4'}
+def health():return {'application':'Dahar Harvester','version':'0.3.5'}
 @app.get('/')
 def ui():return FileResponse(BASE/'ui/index.html')
 @app.get('/api/settings')

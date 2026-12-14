@@ -1,4 +1,4 @@
-# Release candidate validation ? 2026-12-14
+# Release validation - 2026-12-14
 
 - Windows, isolated Python 3.12 environment, 56 pinned dependencies installed.
 - pip check: passed.
@@ -10,4 +10,4 @@
 - Windows PowerShell setup and installer syntax checks passed.
 - Source-only allowlist; no downloaded archive contents, private runtime state, credentials or production configuration.
 
-These checks do not constitute a complete security audit or legal review. The project owner confirmed ownership of the project source and approved publication under MIT. The checks do not independently establish the provenance of every line. GitHub Actions has been configured but has not yet run remotely.
+These checks do not constitute a complete security audit or legal review. The project owner confirmed ownership of the project source and approved publication under MIT. The checks do not independently establish the provenance of every line. GitHub Actions subsequently ran. The first run failed one uptime-dependent test on a freshly booted runner (195 passed). Version 0.3.5 fixes the test setup to simulate elapsed time explicitly. The tagged release workflow requires a successful full Windows test run before publishing.

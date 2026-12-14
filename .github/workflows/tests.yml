@@ -1,7 +1,10 @@
 name: Windows tests
 on:
   push:
+    branches: [main]
+    tags: ['v*']
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -18,3 +21,33 @@ jobs:
       - run: python -m pip install -r requirements.lock.txt
       - run: python -m pip check
       - run: python -m pytest -q
+  release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.repository == 'mohammadhashimalhalabi67-commits/dahar-harvester'
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish tagged source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid release tag"
+            exit 1
+          fi
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists"
+            exit 0
+          fi
+          asset="DaharHarvester-${RELEASE_TAG}-source.zip"
+          git archive --format=zip --prefix="DaharHarvester-${RELEASE_TAG}/" --output="$asset" HEAD
+          sha256sum "$asset" > "$asset.sha256"
+          gh release create "$RELEASE_TAG" "$asset" "$asset.sha256" --verify-tag --repo "$GITHUB_REPOSITORY" --title "Dahar Harvester $RELEASE_TAG" --notes-file RELEASE_NOTES.md

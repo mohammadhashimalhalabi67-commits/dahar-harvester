@@ -14,14 +14,14 @@ def test_unlimited_runtime_and_disk(store,monkeypatch):
     with pytest.raises(SafetyPause):budget.check()
     assert store.one('SELECT pause_reason FROM crawl_runs')['pause_reason']=='runtime_limit'
     store.execute("UPDATE crawl_runs SET desired='running'")
-    budget.options['max_runtime_minutes']=0;budget.options['min_free_gb']=10**9;budget.last_disk=0
+    budget.options['max_runtime_minutes']=0;budget.options['min_free_gb']=10**9;budget.last_disk=time.monotonic()-2
     with pytest.raises(SafetyPause):budget.check()
     assert store.one('SELECT pause_reason FROM crawl_runs')['pause_reason']=='disk_safety'
 def test_database_safety(store,monkeypatch):
     add_job(store);original=store.one
     monkeypatch.setattr(store,'one',lambda sql,args=():{'quick_check':'corrupt'} if sql=='PRAGMA quick_check' else original(sql,args))
     budget=Budget(store,original('SELECT * FROM crawl_runs'),{'min_free_gb':0,'db_integrity_interval_seconds':21600})
-    budget.last_db=0
+    budget.last_db=time.monotonic()-budget.options["db_integrity_interval_seconds"]-1
     with pytest.raises(SafetyPause):budget.check()
     assert original('SELECT pause_reason FROM crawl_runs')['pause_reason']=='db_safety'
 def test_scheduler_transient_lock_is_not_safety_pause(daily_app):

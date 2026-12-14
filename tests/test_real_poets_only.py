@@ -133,7 +133,7 @@ def test_cached_real_poem_reuse_correct_author_export(tmp_path,monkeypatch):
     folder=export_poet(s,person['id'],tmp_path/'شعراء دهار')
     assert len(list((folder/'القصائد').glob('*.json')))==1
     data=json.loads((folder/'جميع القصائد.json').read_text('utf-8'))
-    assert data['software']=='Dahar Harvester 0.3.4' and len(data['poems'])==1
+    assert data['software']=='Dahar Harvester 0.3.5' and len(data['poems'])==1
     for name in ['بيانات الشاعر.json','جميع القصائد.txt','جميع القصائد.xlsx','الأرشيف الكامل.zip']:assert (folder/name).is_file()
 def test_real_poet_fresh_poem_fetch(tmp_path,monkeypatch):
     seed='https://poetsgate.com/poet.php?pt=90012';s=Store(tmp_path,seed)
